@@ -1,0 +1,259 @@
+{
+  "version": "1.0.0",
+  "lastScanned": 1774274752943,
+  "projectRoot": "/Users/sso/VibeCoding/typing_game",
+  "techStack": {
+    "languages": [
+      {
+        "name": "JavaScript/TypeScript",
+        "version": null,
+        "confidence": "high",
+        "markers": [
+          "package.json"
+        ]
+      },
+      {
+        "name": "TypeScript",
+        "version": null,
+        "confidence": "high",
+        "markers": [
+          "tsconfig.json"
+        ]
+      }
+    ],
+    "frameworks": [
+      {
+        "name": "react",
+        "version": "18.3.1",
+        "category": "frontend"
+      },
+      {
+        "name": "react-dom",
+        "version": "18.3.1",
+        "category": "frontend"
+      },
+      {
+        "name": "vite",
+        "version": "6.0.5",
+        "category": "build"
+      }
+    ],
+    "packageManager": "npm",
+    "runtime": null
+  },
+  "build": {
+    "buildCommand": "npm run build",
+    "testCommand": null,
+    "lintCommand": "npm run lint",
+    "devCommand": "npm run dev",
+    "scripts": {
+      "dev": "vite",
+      "build": "tsc -b && vite build",
+      "lint": "eslint .",
+      "preview": "vite preview"
+    }
+  },
+  "conventions": {
+    "namingStyle": null,
+    "importStyle": null,
+    "testPattern": null,
+    "fileOrganization": "type-based"
+  },
+  "structure": {
+    "isMonorepo": false,
+    "workspaces": [],
+    "mainDirectories": [
+      "src"
+    ],
+    "gitBranches": null
+  },
+  "customNotes": [],
+  "directoryMap": {
+    "dist": {
+      "path": "dist",
+      "purpose": "Distribution/build output",
+      "fileCount": 1,
+      "lastAccessed": 1774274752910,
+      "keyFiles": [
+        "index.html"
+      ]
+    },
+    "src": {
+      "path": "src",
+      "purpose": "Source code",
+      "fileCount": 4,
+      "lastAccessed": 1774274752911,
+      "keyFiles": [
+        "App.tsx",
+        "index.css",
+        "main.tsx",
+        "vite-env.d.ts"
+      ]
+    },
+    "dist/assets": {
+      "path": "dist/assets",
+      "purpose": "Static assets",
+      "fileCount": 2,
+      "lastAccessed": 1774274752916,
+      "keyFiles": [
+        "index-BSuDU0d-.js",
+        "index-CEibD_tu.css"
+      ]
+    },
+    "src/components": {
+      "path": "src/components",
+      "purpose": "UI components",
+      "fileCount": 0,
+      "lastAccessed": 1774274752917,
+      "keyFiles": []
+    },
+    "src/data": {
+      "path": "src/data",
+      "purpose": "Data files",
+      "fileCount": 3,
+      "lastAccessed": 1774274752917,
+      "keyFiles": [
+        "sentences.ts",
+        "words-en.ts",
+        "words-ko.ts"
+      ]
+    },
+    "src/types": {
+      "path": "src/types",
+      "purpose": "Type definitions",
+      "fileCount": 1,
+      "lastAccessed": 1774274752918,
+      "keyFiles": [
+        "index.ts"
+      ]
+    },
+    "src/utils": {
+      "path": "src/utils",
+      "purpose": "Utility functions",
+      "fileCount": 3,
+      "lastAccessed": 1774274752918,
+      "keyFiles": [
+        "accuracy.ts",
+        "storage.ts",
+        "wpmCalculator.ts"
+      ]
+    }
+  },
+  "hotPaths": [
+    {
+      "path": "src/components/modes/BossBattle.tsx",
+      "accessCount": 13,
+      "lastAccessed": 1774276003792,
+      "type": "directory"
+    },
+    {
+      "path": "src/components/modes/WordFall.tsx",
+      "accessCount": 12,
+      "lastAccessed": 1774275993942,
+      "type": "file"
+    },
+    {
+      "path": "src/components/modes/InfiniteMode.tsx",
+      "accessCount": 8,
+      "lastAccessed": 1774275981238,
+      "type": "directory"
+    },
+    {
+      "path": "src/components/modes/TypingRace.tsx",
+      "accessCount": 6,
+      "lastAccessed": 1774275172631,
+      "type": "file"
+    },
+    {
+      "path": "src/components/layout/MainMenu.tsx",
+      "accessCount": 4,
+      "lastAccessed": 1774275732440,
+      "type": "file"
+    },
+    {
+      "path": "src/hooks/useWordQueue.ts",
+      "accessCount": 4,
+      "lastAccessed": 1774275934237,
+      "type": "file"
+    },
+    {
+      "path": "index.html",
+      "accessCount": 3,
+      "lastAccessed": 1774275743320,
+      "type": "directory"
+    },
+    {
+      "path": "src/components/modes/InfiniteMode.module.css",
+      "accessCount": 3,
+      "lastAccessed": 1774276023881,
+      "type": "directory"
+    },
+    {
+      "path": "src/components/modes/WordFall.module.css",
+      "accessCount": 3,
+      "lastAccessed": 1774276032510,
+      "type": "directory"
+    },
+    {
+      "path": "src/components/modes/BossBattle.module.css",
+      "accessCount": 3,
+      "lastAccessed": 1774276038080,
+      "type": "directory"
+    },
+    {
+      "path": "src/store/gameStore.ts",
+      "accessCount": 2,
+      "lastAccessed": 1774275133044,
+      "type": "file"
+    },
+    {
+      "path": "src/data/sentences.ts",
+      "accessCount": 2,
+      "lastAccessed": 1774275146952,
+      "type": "file"
+    },
+    {
+      "path": "src/components/modes/TypingRace.module.css",
+      "accessCount": 2,
+      "lastAccessed": 1774275183605,
+      "type": "file"
+    },
+    {
+      "path": "src/components/layout/MainMenu.module.css",
+      "accessCount": 2,
+      "lastAccessed": 1774275262233,
+      "type": "file"
+    },
+    {
+      "path": "src/types/index.ts",
+      "accessCount": 1,
+      "lastAccessed": 1774275098615,
+      "type": "file"
+    },
+    {
+      "path": "src/data/words-ko.ts",
+      "accessCount": 1,
+      "lastAccessed": 1774275112914,
+      "type": "file"
+    },
+    {
+      "path": "src/data/words-en.ts",
+      "accessCount": 1,
+      "lastAccessed": 1774275113099,
+      "type": "file"
+    },
+    {
+      "path": "src",
+      "accessCount": 1,
+      "lastAccessed": 1774275728651,
+      "type": "directory"
+    },
+    {
+      "path": "src/App.tsx",
+      "accessCount": 1,
+      "lastAccessed": 1774275934322,
+      "type": "file"
+    }
+  ],
+  "userDirectives": []
+}

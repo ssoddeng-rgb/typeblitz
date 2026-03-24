@@ -1,0 +1,116 @@
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.92);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+}
+
+.card {
+  background: var(--bg-card);
+  border: 2px solid var(--accent-secondary);
+  border-radius: 0;
+  padding: 40px;
+  min-width: 320px;
+  text-align: center;
+  box-shadow: 6px 6px 0 var(--accent-secondary);
+}
+
+.title {
+  font-size: 1rem;
+  color: var(--accent-secondary);
+  margin-bottom: 32px;
+  letter-spacing: 0.1em;
+  text-shadow: 2px 2px 0 #003311;
+  animation: blink 1.5s step-end infinite;
+}
+
+@keyframes blink {
+  0%, 85%, 100% { opacity: 1; }
+  90% { opacity: 0; }
+}
+
+.stats {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 16px;
+  margin-bottom: 32px;
+}
+
+.statItem {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 80px;
+  border: 1px solid var(--text-muted);
+  padding: 8px 12px;
+  background: var(--bg-primary);
+}
+
+.statValue {
+  font-size: 1.2rem;
+  color: var(--text-primary);
+  letter-spacing: 0.05em;
+}
+
+.statLabel {
+  font-size: 0.4rem;
+  color: var(--text-secondary);
+  margin-top: 6px;
+  letter-spacing: 0.08em;
+}
+
+.buttons {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+}
+
+.btnPrimary {
+  padding: 12px 20px;
+  background: var(--accent-secondary);
+  color: var(--bg-primary);
+  border: none;
+  border-radius: 0;
+  font-size: 0.55rem;
+  letter-spacing: 0.05em;
+  box-shadow: 3px 3px 0 #003311;
+  transition: transform 0.05s, box-shadow 0.05s;
+}
+
+.btnPrimary:active {
+  transform: translate(3px, 3px);
+  box-shadow: none;
+}
+
+.btnSecondary {
+  padding: 12px 20px;
+  background: transparent;
+  color: var(--text-primary);
+  border: 1px solid var(--border-color);
+  border-radius: 0;
+  font-size: 0.55rem;
+  letter-spacing: 0.05em;
+  transition: border-color 0.1s;
+}
+
+.btnSecondary:hover {
+  border-color: var(--accent-primary);
+  color: var(--accent-primary);
+}
+
+.btnPrimary:focus,
+.btnSecondary:focus {
+  outline: 2px solid var(--accent-primary);
+  outline-offset: 2px;
+}
+
+.keyHint {
+  font-size: 0.4rem;
+  color: var(--text-muted);
+  margin-top: 16px;
+  letter-spacing: 0.05em;
+}

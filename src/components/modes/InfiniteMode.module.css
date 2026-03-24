@@ -1,0 +1,111 @@
+.container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+  padding: 32px 20px;
+  min-height: 100vh;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  width: 100%;
+  max-width: 600px;
+}
+
+.backBtn {
+  background: transparent;
+  color: var(--text-secondary);
+  font-size: 0.5rem;
+  padding: 8px 12px;
+  border: 1px solid var(--text-secondary);
+  border-radius: 0;
+  letter-spacing: 0.05em;
+}
+
+.backBtn:hover {
+  color: var(--accent-primary);
+  border-color: var(--accent-primary);
+}
+
+.langBtn {
+  background: transparent;
+  color: var(--text-secondary);
+  font-size: 0.5rem;
+  padding: 8px 12px;
+  border: 1px solid var(--text-secondary);
+  border-radius: 0;
+  cursor: pointer;
+  letter-spacing: 0.05em;
+  transition: color 0.1s, border-color 0.1s;
+}
+
+.langBtn:hover {
+  color: var(--accent-primary);
+  border-color: var(--accent-primary);
+}
+
+.title {
+  flex: 1;
+  font-size: 0.75rem;
+  color: var(--text-primary);
+  text-align: center;
+  letter-spacing: 0.05em;
+}
+
+.endBtn {
+  background: transparent;
+  color: var(--accent-danger);
+  font-size: 0.5rem;
+  padding: 8px 12px;
+  border: 1px solid var(--accent-danger);
+  border-radius: 0;
+  letter-spacing: 0.05em;
+  transition: background 0.1s;
+}
+
+.endBtn:hover:not(:disabled) {
+  background: rgba(255, 51, 51, 0.1);
+}
+
+.endBtn:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+}
+
+.multiplier {
+  font-size: 0.65rem;
+  color: var(--accent-warning);
+  text-shadow: 2px 2px 0 #662200;
+  letter-spacing: 0.05em;
+  animation: blink 0.5s step-end infinite;
+}
+
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+.wordDisplay {
+  background: var(--bg-card);
+  border: 2px solid var(--accent-primary);
+  border-radius: 0;
+  padding: 24px 48px;
+  min-width: 300px;
+  text-align: center;
+  box-shadow: 4px 4px 0 var(--accent-primary);
+}
+
+.currentWord {
+  font-size: 1.6rem;
+  color: var(--accent-primary);
+  letter-spacing: 0.15em;
+}
+
+.hint {
+  color: var(--text-muted);
+  font-size: 0.45rem;
+  letter-spacing: 0.05em;
+}

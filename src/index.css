@@ -1,0 +1,62 @@
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap');
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --bg-primary:       #120e08;
+  --bg-secondary:     #1a1510;
+  --bg-card:          #160f08;
+  --accent-primary:   #e8c547;
+  --accent-secondary: #c8a84a;
+  --accent-danger:    #cc4444;
+  --accent-warning:   #d4823a;
+  --text-primary:     #d4a853;
+  --text-secondary:   #9a7a3a;
+  --text-muted:       #4a3a1a;
+  --border-color:     #6b5020;
+  font-family: 'Press Start 2P', monospace;
+}
+
+body {
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* CRT 스캔라인 오버레이 */
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background: repeating-linear-gradient(
+    transparent,
+    transparent 2px,
+    rgba(0, 0, 0, 0.12) 2px,
+    rgba(0, 0, 0, 0.12) 4px
+  );
+  pointer-events: none;
+  z-index: 9999;
+}
+
+button {
+  cursor: pointer;
+  border: none;
+  outline: none;
+  font-family: 'Press Start 2P', monospace;
+}
+
+input {
+  font-family: 'Press Start 2P', monospace;
+  outline: none;
+}
+
+#root {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}

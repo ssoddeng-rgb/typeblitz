@@ -1,0 +1,36 @@
+# 타자 게임 구현 진행 기록
+
+## 완료된 구현 (2026-03-22)
+
+### 프로젝트 구조
+- Vite + React 18 + TypeScript + Zustand
+- CSS Modules 기반 다크 테마
+- LocalStorage 기반 최고 점수 저장
+
+### 구현된 파일
+**타입/유틸**
+- src/types/index.ts: GameMode, Word, GameRecord, UserSettings, GameResult, Boss
+- src/utils/wpmCalculator.ts, accuracy.ts, storage.ts
+- src/data/words-ko.ts (120단어), words-en.ts (110단어), sentences.ts (15문장)
+
+**훅**
+- useLocalStorage, useGameTimer (getElapsed 포함), useTypingInput, useWordQueue
+
+**UI 컴포넌트**
+- WordInput, ProgressBar, StatsDisplay, ResultScreen, MainMenu
+
+**게임 모드**
+- TypingRace: 문장 타이핑, 글자별 하이라이트, WPM/정확도 결과
+- InfiniteMode: 콤보 배율 시스템 (x1.5/x2/x3), 종료 버튼
+- WordFall: requestAnimationFrame 낙하, 5생명, 레벨 시스템
+- BossBattle: 3보스, 2공격 패턴(일반/분노), 고유 ID 키
+
+### Architect 검토 후 수정한 버그
+1. WordFall RAF race condition: shouldEnd 플래그로 종료 즉시 RAF 취소
+2. elapsed 클로저 문제: getElapsed() 추가로 정확한 WPM 계산
+3. BossBattle key 불안정: string[] → {id, text}[] ActiveWord 타입으로 변경
+4. wordIdCounter/attackWordCounter 모듈 전역 → useRef로 내부화
+5. InfiniteMode totalCharsRef 데드 코드 제거
+
+### 빌드 상태
+`npm run build` → ok (no errors)

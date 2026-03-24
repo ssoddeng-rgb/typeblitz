@@ -1,0 +1,347 @@
+.container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  padding: 20px;
+  min-height: 100vh;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  width: 100%;
+  max-width: 700px;
+}
+
+.backBtn {
+  background: transparent;
+  color: var(--text-secondary);
+  font-size: 1rem;
+  padding: 8px 12px;
+  border: 1px solid var(--text-secondary);
+  border-radius: 0;
+  letter-spacing: 0.05em;
+}
+
+.langBtn {
+  background: transparent;
+  color: var(--text-secondary);
+  font-size: 0.5rem;
+  padding: 8px 12px;
+  border: 1px solid var(--text-secondary);
+  border-radius: 0;
+  cursor: pointer;
+  letter-spacing: 0.05em;
+  transition: color 0.1s, border-color 0.1s;
+}
+
+.langBtn:hover {
+  color: var(--accent-primary);
+  border-color: var(--accent-primary);
+}
+
+.title {
+  flex: 1;
+  font-size: 1.3rem;
+  color: var(--text-primary);
+  letter-spacing: 0.05em;
+}
+
+.rageLabel {
+  font-size: 1rem;
+  color: var(--accent-danger);
+  border: 1px solid var(--accent-danger);
+  padding: 4px 8px;
+  animation: blink 0.3s step-end infinite;
+  letter-spacing: 0.05em;
+}
+
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+.bossArea {
+  position: relative;
+  width: 100%;
+  max-width: 700px;
+}
+
+/* 피격 시 플로팅 데미지 숫자 */
+@keyframes floatUp {
+  0%   { transform: translateY(0)    scale(1.4); opacity: 1; }
+  50%  { transform: translateY(-28px) scale(1);   opacity: 1; }
+  100% { transform: translateY(-70px) scale(0.8); opacity: 0; }
+}
+
+.floatingDamage {
+  position: absolute;
+  font-size: 1.2rem;
+  color: var(--accent-warning);
+  animation: floatUp 0.65s ease-out forwards;
+  pointer-events: none;
+  letter-spacing: 0.05em;
+  text-shadow: 0 0 10px currentColor, 0 2px 0 rgba(0, 0, 0, 0.6);
+  z-index: 10;
+  top: 40%;
+}
+
+.floatingDamageCritical {
+  font-size: 1.7rem;
+  color: #ff4444;
+  text-shadow: 0 0 18px #ff4444, 0 2px 0 rgba(0, 0, 0, 0.6);
+}
+
+/* 보스 피격 화이트 오버레이 (key 재발화) */
+@keyframes hitPulse {
+  0%   { opacity: 0.85; }
+  60%  { opacity: 0.3;  }
+  100% { opacity: 0;    }
+}
+
+.hitOverlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(255, 255, 255, 0.9);
+  pointer-events: none;
+  animation: hitPulse 0.18s steps(4, end) forwards;
+  z-index: 5;
+}
+
+/* 화면 방사형 플래시 */
+@keyframes screenFlash {
+  0%   { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+.screenFlash {
+  position: fixed;
+  inset: 0;
+  background: radial-gradient(ellipse at 50% 25%, rgba(255, 80, 80, 0.22) 0%, transparent 65%);
+  pointer-events: none;
+  z-index: 200;
+  animation: screenFlash 0.22s ease-out forwards;
+}
+
+.bossCard {
+  position: relative;
+  overflow: hidden;
+  background: var(--bg-card);
+  border: 2px solid var(--border-color);
+  border-radius: 0;
+  padding: 20px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.bossCard.rage {
+  border-color: var(--accent-danger);
+  box-shadow: 4px 4px 0 var(--accent-danger);
+  animation: shake 0.3s infinite;
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-3px); }
+  75% { transform: translateX(3px); }
+}
+
+.bossEmoji {
+  font-size: 2.5rem;
+}
+
+.bossName {
+  font-size: 1.2rem;
+  color: var(--accent-danger);
+  min-width: 120px;
+  letter-spacing: 0.05em;
+}
+
+.playerHp {
+  width: 100%;
+  max-width: 700px;
+}
+
+.wordsArea {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: center;
+  min-height: 70px;
+  width: 100%;
+  max-width: 700px;
+  padding: 12px;
+  background: var(--bg-card);
+  border: 2px solid var(--accent-danger);
+  border-radius: 0;
+  align-content: center;
+}
+
+.attackWord {
+  position: relative;
+  overflow: hidden;
+  font-size: 1.3rem;
+  color: var(--accent-danger);
+  background: var(--bg-primary);
+  border: 1px solid var(--accent-danger);
+  padding: 6px 12px 10px;
+  animation: appear 0.1s step-end;
+  letter-spacing: 0.05em;
+}
+
+@keyframes appear {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* 단어별 데미지 타이머 바 */
+@keyframes depleteTimer {
+  0%   { width: 100%; background: #4ade80; }
+  50%  { width: 50%;  background: #facc15; }
+  85%  { width: 15%;  background: #f97316; }
+  100% { width: 0%;   background: #ef4444; }
+}
+
+.wordTimer {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  height: 3px;
+  animation: depleteTimer linear forwards;
+}
+
+.hint {
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  letter-spacing: 0.05em;
+}
+
+.victory {
+  font-size: 0.75rem;
+  color: var(--accent-secondary);
+  text-align: center;
+  letter-spacing: 0.05em;
+  animation: blink 1s step-end infinite;
+}
+
+/* ── 보스 타이머 ── */
+.timerNormal {
+  font-size: 1rem;
+  color: var(--text-secondary);
+  letter-spacing: 0.05em;
+  padding: 4px 8px;
+  border: 1px solid var(--border-color);
+}
+
+.timerDanger {
+  font-size: 1rem;
+  color: var(--accent-danger);
+  letter-spacing: 0.05em;
+  padding: 4px 8px;
+  border: 1px solid var(--accent-danger);
+  animation: pulse 1s ease-in-out infinite;
+}
+
+.timerCritical {
+  font-size: 1.1rem;
+  color: var(--accent-danger);
+  letter-spacing: 0.05em;
+  padding: 4px 8px;
+  border: 1px solid var(--accent-danger);
+  animation: pulse 0.4s ease-in-out infinite;
+  text-shadow: 0 0 8px var(--accent-danger);
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.4; }
+}
+
+/* ── 콤보 ── */
+.combo {
+  font-size: 0.5rem;
+  color: var(--accent-warning);
+  letter-spacing: 0.1em;
+  padding: 2px 10px;
+  border: 1px solid var(--accent-warning);
+}
+
+.comboHigh {
+  font-size: 0.55rem;
+  color: #fb923c;
+  letter-spacing: 0.1em;
+  padding: 2px 10px;
+  border: 1px solid #fb923c;
+  text-shadow: 0 0 8px #fb923c;
+}
+
+.comboMax {
+  font-size: 0.6rem;
+  color: #f87171;
+  letter-spacing: 0.1em;
+  padding: 2px 10px;
+  border: 1px solid #f87171;
+  text-shadow: 0 0 12px #f87171;
+  animation: pulse 0.5s ease-in-out infinite;
+}
+
+/* ── 치명타 단어 ── */
+.criticalWord {
+  color: #fde68a !important;
+  border-color: #fde68a !important;
+  text-shadow: 0 0 6px #fde68a;
+  animation: appear 0.1s step-end, critGlow 1s ease-in-out infinite alternate;
+}
+
+@keyframes critGlow {
+  from { box-shadow: 0 0 4px #fde68a; }
+  to   { box-shadow: 0 0 14px #fde68a, 0 0 24px #f59e0b; }
+}
+
+.floatingDamageCrit {
+  font-size: 2rem;
+  color: #fde68a;
+  text-shadow: 0 0 18px #fde68a, 0 2px 0 rgba(0, 0, 0, 0.6);
+}
+
+/* ── 아이템 단어 ── */
+.itemWord {
+  color: #c4b5fd !important;
+  border-color: #a78bfa !important;
+  background: rgba(167, 139, 250, 0.08) !important;
+  animation: appear 0.1s step-end, itemGlow 1s ease-in-out infinite alternate;
+}
+
+@keyframes itemGlow {
+  from { box-shadow: 0 0 4px #a78bfa; }
+  to   { box-shadow: 0 0 12px #a78bfa, 0 0 22px #7c3aed; }
+}
+
+.itemEmoji {
+  margin-right: 4px;
+}
+
+/* ── 아이템 획득 팝업 ── */
+@keyframes itemPopupAnim {
+  0%   { transform: translate(-50%, -50%) scale(1.2); opacity: 1; }
+  60%  { transform: translate(-50%, -80%) scale(1);   opacity: 1; }
+  100% { transform: translate(-50%, -110%) scale(0.9); opacity: 0; }
+}
+
+.itemPopup {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  font-size: 1rem;
+  font-weight: bold;
+  color: #c4b5fd;
+  letter-spacing: 0.05em;
+  text-shadow: 0 0 10px #a78bfa;
+  animation: itemPopupAnim 1.4s ease-out forwards;
+  pointer-events: none;
+  z-index: 20;
+  white-space: nowrap;
+}
